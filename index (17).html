@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Голос улиц — Курган</title>
+<meta name="description" content="Независимое городское издание Кургана. Новости, город, культура.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap');
+:root {
+  --bg: #f7f3ee; --bg-elev: #ffffff; --bg-soft: #f0ebe4;
+  --text: #1b1a19; --text-2: #5a5856; --text-3: #8b8885;
+  --accent: #d62b1f; --accent-hover: #b92319; --blue: #1a4fb6;
+  --border: #ddd6cc; --border-strong: #cbc2b5;
+  --radius: 16px; --radius-sm: 11px;
+  --shadow: 0 6px 28px rgba(42,32,20,.06);
+  --shadow-sm: 0 2px 12px rgba(42,32,20,.05);
+  --max: 1160px;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+  --green: #1a9e48;
+  --amber: #c57a00;
+}
+html[data-theme="dark"] {
+  --bg: #111214; --bg-elev: #181a1f; --bg-soft: #1e2127;
+  --text: #eceae6; --text-2: #b7b4b0; --text-3: #8a8783;
+  --accent: #ff4c3d; --accent-hover: #ff6254; --blue: #6d9dff;
+  --border: #2a2d33; --border-strong: #3a3d44;
+  --shadow: 0 6px 28px rgba(0,0,0,.35);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,.25);
+  --green: #3dd46b;
+  --amber: #ffb84d;
+}
+* { box-sizing:border-box; margin:0; padding:0 }
+body { font-family: var(--sans); background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased }
+a { color:inherit; text-decoration:none }
+button,input,textarea,select { font:inherit }
+.page { max-width: var(--max); margin:0 auto; padding:0 24px }
+.app-grid { display:grid; grid-template-columns:210px 1fr 300px; gap:34px; align-items:start; padding-top:28px; padding-bottom:56px }
+@media(max-width:1100px){ .app-grid{grid-template-columns:200px 1fr} .right-rail{display:none} }
+@media(max-width:780px){ .app-grid{grid-template-columns:1fr; gap:18px} .left-rail{order:-1} }
+
+/* Topbar */
+.topbar{position:sticky; top:0; z-index:40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:var(--max); margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:12px; cursor:pointer}
+.brand-mark{width:40px;height:40px;border-radius:11px;background:var(--text);color:var(--bg-elev);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+html[data-theme="dark"] .brand-mark{background:#f1ede7;color:#111}
+.brand-text b{display:block;font-size:18px;line-height:1.15;font-weight:800}
+.brand-text span{font-size:12px;color:var(--text-2)}
+.top-meta{display:flex;align-items:center;gap:18px;font-size:13.5px;color:var(--text-2);flex-wrap:wrap}
+.top-meta strong{color:var(--text);font-weight:700}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text);padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--text-3)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-sm{padding:7px 12px;font-size:13px}
+.btn-ghost{background:transparent}
+.icon-btn{width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:var(--bg-elev);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-2)}
+.icon-btn:hover{color:var(--text);border-color:var(--border-strong)}
+
+/* Ticker */
+.ticker-bar{background:var(--bg-elev);border-bottom:1px solid var(--border);font-size:13px;color:var(--text-2);overflow:hidden}
+.ticker-inner{max-width:var(--max);margin:0 auto;padding:7px 24px;display:flex;gap:16px;align-items:center}
+.ticker-label{font-weight:800;color:var(--accent);text-transform:uppercase;font-size:11px;letter-spacing:.05em;white-space:nowrap}
+.ticker-track{display:flex;gap:28px;white-space:nowrap;animation: ticker 80s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-track a:hover{color:var(--text)}
+@keyframes ticker{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+/* Admin bar */
+.admin-bar{display:none;background:#15364a;color:#d6edff;font-size:13px}
+html[data-theme="dark"] .admin-bar{background:#0f2533}
+.admin-bar.open{display:block}
+.admin-bar-inner{max-width:var(--max);margin:0 auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-bar b{color:#fff}
+
+/* Left */
+.left-rail{position:sticky;top:98px}
+.left-nav{display:flex;flex-direction:column;gap:4px}
+.left-nav button{text-align:left;width:100%;border:none;background:transparent;cursor:pointer;padding:10px 13px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--text-2);transition:.12s}
+.left-nav button:hover{background:var(--bg-soft);color:var(--text)}
+.left-nav button.active{background:var(--text);color:var(--bg)}
+html[data-theme="dark"] .left-nav button.active{background:#eceae6;color:#151515}
+.rail-card{margin-top:18px;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-size:13.5px;color:var(--text-2);box-shadow:var(--shadow-sm)}
+.rail-card b{color:var(--text)}
+.rail-card hr{border:none;border-top:1px dashed var(--border);margin:10px 0}
+@media(max-width:780px){ .left-rail{position:static} .left-nav{flex-direction:row;flex-wrap:wrap;gap:6px} .left-nav button{width:auto;padding:8px 13px;background:var(--bg-elev);border:1px solid var(--border)} .left-rail .rail-card{display:none} }
+
+/* Feed */
+.feed-head h1{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.018em;font-weight:800;margin-bottom:6px}
+.feed-head p{color:var(--text-2);max-width:580px}
+.feed-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0 20px;padding:10px 12px;background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.search-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:8px 14px}
+.search-wrap input{border:none;outline:none;background:transparent;width:100%;color:var(--text)}
+.search-wrap input::placeholder{color:var(--text-3)}
+.view-toggle{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:3px}
+.view-toggle button{border:none;background:transparent;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text-2)}
+.view-toggle button.on{background:var(--text);color:var(--bg)}
+html[data-theme="dark"] .view-toggle button.on{background:#e9e5df;color:#161616}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid.list{grid-template-columns:1fr}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.15s;cursor:pointer}
+.card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.card.featured{grid-column:1/-1;display:grid;grid-template-columns:1.15fr .85fr;min-height:270px}
+@media(max-width:620px){.card.featured{grid-template-columns:1fr}}
+.card-media{background:linear-gradient(150deg,#e7ddd2,#d5c9bb);min-height:176px;display:flex;align-items:center;justify-content:center;color:#87796a;font-size:12.5px;font-weight:700;background-size:cover;background-position:center;text-align:center;padding:12px}
+html[data-theme="dark"] .card-media{background:linear-gradient(150deg,#25272c,#1d1f24);color:#6a6d75}
+.card.featured .card-media{min-height:100%}
+.card-body{padding:16px 17px 15px;display:flex;flex-direction:column;flex:1}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:20px;line-height:1.32;margin:6px 0 7px;font-weight:800;letter-spacing:-.01em}
+.card.featured h3{font-size:26px}
+.card p{color:var(--text-2);font-size:14.6px;flex:1}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.8px;color:var(--text-3);gap:8px;flex-wrap:wrap}
+.card-actions{display:flex;gap:6px;opacity:0;transition:.12s}
+.card:hover .card-actions{opacity:1}
+.mini-btn{border:1px solid var(--border);background:var(--bg);border-radius:8px;padding:4px 8px;font-size:11.8px;font-weight:700;cursor:pointer;color:var(--text-2)}
+.mini-btn:hover{color:var(--text)}
+.mini-btn.danger:hover{color:var(--accent)}
+.grid.list .card{flex-direction:row}
+.grid.list .card-media{width:210px;min-height:140px;flex-shrink:0}
+@media(max-width:620px){.grid.list .card{flex-direction:column} .grid.list .card-media{width:100%}}
+.empty{text-align:center;color:var(--text-2);padding:34px 0}
+
+/* Right rail */
+.right-rail{position:sticky;top:98px;display:flex;flex-direction:column;gap:16px}
+.rr-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+.rr-card h4{font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);margin-bottom:10px}
+.rr-list{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.rr-list li{border-bottom:1px dashed var(--border);padding-bottom:10px}
+.rr-list li:last-child{border-bottom:none;padding-bottom:0}
+.kv{display:flex;justify-content:space-between;font-size:13.8px;padding:6px 0;color:var(--text-2)}
+.kv strong{color:var(--text);font-weight:700}
+
+/* FX widget */
+.fx-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border)}
+.fx-row:last-child{border-bottom:none}
+.fx-left b{display:block;font-size:14.5px;line-height:1.2}
+.fx-left span{font-size:12px;color:var(--text-3)}
+.fx-right{text-align:right}
+.fx-right strong{display:block;font-size:15.5px;font-weight:800}
+.fx-diff{font-size:11.8px;font-weight:700}
+.fx-up{color:var(--green)}
+.fx-down{color:var(--accent)}
+.fx-up::before{content:"▲ "}
+.fx-down::before{content:"▼ "}
+
+/* Reader */
+.reader{max-width:740px;margin:0 auto;padding:24px 0 60px}
+.read-progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:60;width:0%}
+.crumbs{font-size:13px;color:var(--text-3);margin-bottom:10px}
+.crumbs a:hover{color:var(--text);text-decoration:underline}
+.back-link{font-size:14px;font-weight:700;color:var(--text-2);cursor:pointer;display:inline-flex;gap:6px;align-items:center;margin-bottom:14px}
+.back-link:hover{color:var(--text)}
+.reader h1{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.017em;font-weight:800}
+.reader-meta{color:var(--text-2);font-size:14px;margin:10px 0 18px;display:flex;gap:12px;flex-wrap:wrap}
+.reader-cover{width:100%;height:360px;border-radius:18px;background:#d3c8ba;background-size:cover;background-position:center;margin-bottom:10px}
+.img-credit{font-size:12px;color:var(--text-3);margin-bottom:20px}
+.reader-body{font-size:18px;line-height:1.82}
+.reader-body p{margin-bottom:1.15em}
+.reader-body h2{font-size:22px;margin:1.5em 0 .6em;letter-spacing:-.01em}
+.reader-body blockquote{border-left:3px solid var(--accent);padding:8px 16px;background:color-mix(in srgb, var(--accent) 5%, transparent);border-radius:0 10px 10px 0;margin:1.2em 0;color:var(--text-2);font-style:italic}
+.reader-body ul{margin: .8em 0 1.2em 1.3em}
+.reader-body li{margin-bottom:.35em}
+.reader-actions{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+.source-note{margin-top:22px;font-size:13.5px;color:var(--text-3)}
+.source-note a{color:var(--blue);text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag-pill{font-size:12px;font-weight:700;color:var(--text-2);background:var(--bg-soft);border:1px solid var(--border);padding:5px 10px;border-radius:999px}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:13.5px;color:var(--text-2);align-items:center}
+.share-row button{border:1px solid var(--border);background:var(--bg-elev);border-radius:999px;padding:6px 11px;font-weight:700;cursor:pointer;font-size:13px;color:var(--text-2)}
+.share-row button:hover{border-color:var(--text-3);color:var(--text)}
+.author-box{display:flex;gap:12px;align-items:center;margin-top:22px;padding:14px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:var(--text);color:var(--bg-elev);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+html[data-theme="dark"] .author-avatar{background:#e7e2d9;color:#1b1b1b}
+.related{margin-top:32px;padding-top:22px;border-top:1px solid var(--border)}
+.related h3{font-size:18px;margin-bottom:12px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.related-grid{grid-template-columns:1fr}}
+.related-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:14px;cursor:pointer}
+.related-card:hover{border-color:var(--border-strong)}
+.related-card b{display:block;margin:4px 0 4px;font-size:14.5px;line-height:1.35}
+.related-card span{color:var(--text-3);font-size:12.5px}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,12,10,.52);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg-elev);color:var(--text);width:100%;max-width:980px;max-height:92vh;overflow:auto;border-radius:20px;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.35);padding:22px}
+.modal h2{font-size:22px;margin-bottom:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--text-2);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 12px;color:var(--text);outline:none}
+.field textarea{min-height:240px;resize:vertical;line-height:1.65}
+.field input:focus,.field textarea:focus{border-color:var(--border-strong)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.modal-actions.sticky{position:sticky;bottom:-22px;background:color-mix(in srgb, var(--bg-elev) 94%, transparent);backdrop-filter:blur(8px);padding-top:12px;margin-top:16px;border-top:1px solid var(--border)}
+.modal-actions .left-actions{display:flex;gap:8px;margin-right:auto;flex-wrap:wrap}
+.hint{color:var(--text-3);font-size:12.5px}
+.preview-box{background:var(--bg);border:1px dashed var(--border-strong);border-radius:12px;padding:14px;min-height:200px}
+.preview-box h3{font-size:20px;margin-bottom:6px}
+.preview-box p{color:var(--text-2)}
+.editor-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:20px}
+@media(max-width:860px){.editor-grid{grid-template-columns:1fr}}
+.editor-toolbar{display:flex;gap:5px;flex-wrap:wrap;padding:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;position:sticky;top:-22px;z-index:5}
+.editor-toolbar button{padding:6px 10px;border:1px solid var(--border);background:var(--bg-elev);border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--text-2)}
+.editor-toolbar button:hover{border-color:var(--text-3);color:var(--text)}
+.editor-toolbar .sep{width:1px;background:var(--border);margin:0 2px}
+.img-preview{width:100%;height:140px;border-radius:10px;background:var(--bg);border:1px dashed var(--border-strong);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:12.5px;overflow:hidden}
+.count-ok{color:var(--green)} .count-warn{color:var(--amber)} .count-bad{color:var(--accent)}
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cat-chip{padding:6px 11px;border-radius:999px;border:1px solid var(--border);background:var(--bg);font-size:13px;font-weight:700;cursor:pointer;color:var(--text-2)}
+.cat-chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+html[data-theme="dark"] .cat-chip.on{background:#e9e5df;color:#161616}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.field-row{grid-template-columns:1fr}}
+.draft-badge{font-size:11.5px;font-weight:700;color:var(--text-3);padding:4px 0}
+
+/* Toasts */
+#toasts{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--text);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow);animation:in .18s ease}
+@keyframes in{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+html[data-theme="dark"] .toast{background:#ece9e4;color:#1a1a1a}
+
+/* Newsletter */
+.newsletter input{width:100%;border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--text)}
+.newsletter button{width:100%}
+
+/* Footer */
+footer{border-top:1px solid var(--border);color:var(--text-2);font-size:13.5px;padding:30px 0 46px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:22px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+footer h5{color:var(--text);font-size:14px;margin-bottom:8px}
+footer a{display:block;padding:3px 0;color:var(--text-2)}
+footer a:hover{color:var(--accent)}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="read-progress" id="readProgress" style="display:none"></div>
+
+<div id="adminBar" class="admin-bar">
+  <div class="admin-bar-inner">
+    <div>Режим редактора • <b>Вы авторизованы</b></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary btn-sm" onclick="openEditor()">+ Новая статья</button>
+      <button class="btn btn-sm" style="background:transparent;border-color:#3a6075;color:#cfeaff" onclick="logoutEditor()">Выйти</button>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-mark">ГУ</div>
+      <div class="brand-text"><b>Голос улиц</b><span>Курган • Курганская область</span></div>
+    </div>
+    <div class="top-meta" id="topMeta" style="flex:1;justify-content:center">
+      <span id="todayStr">Курган</span><span style="opacity:.45">•</span><span><strong>+24°</strong> ясно</span>
+      <span style="opacity:.45">•</span>
+      <span>USD <strong id="hdrUsd">—</strong> · EUR <strong id="hdrEur">—</strong></span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" title="Тема">◐</button>
+      <button class="btn btn-primary" id="publishBtn">Написать</button>
+    </div>
+  </div>
+</header>
+<div class="ticker-bar"><div class="ticker-inner"><span class="ticker-label">Срочно</span><div style="overflow:hidden;flex:1"><div class="ticker-track" id="tickerTrack"></div></div></div></div>
+
+<main class="page" id="app">
+  <section id="listView">
+    <div class="app-grid">
+      <aside class="left-rail">
+        <nav class="left-nav" id="leftNav">
+          <button data-cat="all" class="active">Главная</button>
+          <button data-cat="Новости">Новости</button>
+          <button data-cat="Город">Город</button>
+          <button data-cat="Культура">Культура</button>
+          <button data-cat="Спорт">Спорт</button>
+          <button data-cat="Объявления">Объявления</button>
+          <button data-cat="saved" style="margin-top:6px;color:var(--text-3)">★ Сохранённое</button>
+        </nav>
+        <div class="rail-card">
+          <b>Прислать новость</b><br>
+          <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="caada5a6a5b98aa1bfb8adaba4feffe4b8bf">[email&#160;protected]</a>
+          <hr>
+          ул. Первомайская, 12<br>
+          +7 919 582 64 72<br>
+          пн–пт 10:00–18:00
+        </div>
+        <div class="rail-card">
+          <b>Дежурные службы Кургана</b><br>
+          112 — Единая служба<br>
+          101 — Пожарные<br>
+          102 — Полиция<br>
+          103 — Скорая<br>
+          104 — Газ<br>
+          ЕДДС Кургана: <b>+7 (3522) 46-38-26</b>
+        </div>
+      </aside>
+
+      <div class="feed">
+        <div class="feed-head">
+          <h1>Курган. Просто о главном</h1>
+          <p>Городские новости, ЖКХ, дороги, афиша и люди — коротко и по делу. «Голос улиц» — независимое издание Кургана.</p>
+        </div>
+
+        <div class="feed-toolbar">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" type="search" placeholder="Поиск по Кургану…  ( / )">
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="view-toggle" id="viewToggle">
+              <button data-view="grid" class="on">Плитка</button>
+              <button data-view="list">Лента</button>
+            </div>
+            <select id="sortSelect" style="border:1px solid var(--border);background:var(--bg);color:var(--text);padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px">
+              <option value="new">Сначала новые</option>
+              <option value="old">Сначала старые</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="articlesGrid" class="grid"></div>
+        <div id="emptyState" class="empty hidden">Ничего не нашли.</div>
+      </div>
+
+      <aside class="right-rail">
+        <div class="rr-card">
+          <h4>На улицах говорят</h4>
+          <ul class="rr-list" id="talksList">
+            <li>Открыли новый сквер у ЦПКиО</li>
+            <li>Перекрытие К. Мяготина 22–24 июня</li>
+            <li>Ярмарка «Своё» — Троицкая площадь</li>
+            <li>Тополиный пух — берегитесь, аллергики</li>
+          </ul>
+        </div>
+
+        <!-- Курсы валют ЦБ -->
+        <div class="rr-card" id="fxCard">
+          <h4 style="display:flex;justify-content:space-between;align-items:center">Курсы ЦБ РФ <span id="fxDate" style="font-size:11px;font-weight:700;color:var(--text-3);letter-spacing:0;text-transform:none">…</span></h4>
+          <div id="fxList" style="display:flex;flex-direction:column;gap:0">
+            <div class="fx-row"><div class="fx-left"><b>USD</b><span>Доллар США</span></div><div class="fx-right"><strong class="fx-val" data-cur="USD">—</strong><span class="fx-diff" data-diff="USD"></span></div></div>
+            <div class="fx-row"><div class="fx-left"><b>EUR</b><span>Евро</span></div><div class="fx-right"><strong class="fx-val" data-cur="EUR">—</strong><span class="fx-diff" data-diff="EUR"></span></div></div>
+            <div class="fx-row"><div class="fx-left"><b>CNY</b><span>Юань</span></div><div class="fx-right"><strong class="fx-val" data-cur="CNY">—</strong><span class="fx-diff" data-diff="CNY"></span></div></div>
+            <div class="fx-row"><div class="fx-left"><b>KZT</b><span>100 тенге</span></div><div class="fx-right"><strong class="fx-val" data-cur="KZT">—</strong><span class="fx-diff" data-diff="KZT"></span></div></div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-3);margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+            <span id="fxStatus">Загрузка…</span>
+            <button id="fxRefresh" style="border:none;background:transparent;color:var(--text-3);cursor:pointer;font-size:12px;font-weight:700">↻</button>
+          </div>
+        </div>
+
+        <div class="rr-card">
+          <h4>Афиша Кургана</h4>
+          <ul class="rr-list" style="font-size:13.8px">
+            <li><b>21 июня, сб</b><br>Ярмарка «Своё», Троицкая пл., 9:00–15:00</li>
+            <li><b>27 июня, пт</b><br>ФК «Тобол» — выезд в Тюмень</li>
+            <li><b>28 июня, сб</b><br>День молодёжи, ЦПКиО</li>
+          </ul>
+        </div>
+
+        <div class="rr-card">
+          <h4>Курган сегодня</h4>
+          <div class="kv"><span>Погода</span><strong>+24° • ясно</strong></div>
+          <div class="kv"><span>Ветер</span><strong>3 м/с, СЗ</strong></div>
+          <div class="kv"><span>Пробки</span><strong>3 балла</strong></div>
+          <div class="kv"><span>USD / EUR</span><strong><span id="miniUsd">—</span> / <span id="miniEur">—</span></strong></div>
+        </div>
+
+        <div class="rr-card newsletter">
+          <h4>Рассылка «Голоса»</h4>
+          <p style="font-size:13.5px;color:var(--text-2);margin-bottom:6px">Главные новости Кургана раз в неделю, по пятницам. Без спама.</p>
+          <input type="email" id="nlEmail" placeholder="your@email.ru">
+          <button class="btn btn-primary" style="font-size:13px;padding:9px" onclick="newsletterSub()">Подписаться</button>
+          <div class="hint" style="margin-top:6px">Нажимая, соглашаетесь с политикой редакции.</div>
+        </div>
+
+        <div class="rr-card">
+          <h4>Редакция</h4>
+          <div style="font-size:14px;color:var(--text-2);line-height:1.7">
+            640000, г. Курган<br>
+            ул. Первомайская, 12<br>
+            <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fd9a9291928ebd96888f9a9c93c9c8d38f88">[email&#160;protected]</a><br>
+            +7 919 582 64 72
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="articleView" class="hidden">
+    <article class="reader" id="readerContainer"></article>
+  </section>
+</main>
+
+<footer>
+  <div class="page">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <div class="brand-mark" style="width:34px;height:34px;font-size:14px">ГУ</div><b>Голос улиц — Курган</b>
+        </div>
+        <p style="max-width:320px">Независимое городское издание. Выходим онлайн ежедневно.</p>
+        <p style="margin-top:8px">© 2018–2026 • 18+</p>
+      </div>
+      <div>
+        <h5>Рубрики</h5>
+        <a href="#" onclick="filterCat('Новости');return false">Новости</a>
+        <a href="#" onclick="filterCat('Город');return false">Город</a>
+        <a href="#" onclick="filterCat('Культура');return false">Культура</a>
+        <a href="#" onclick="filterCat('Спорт');return false">Спорт</a>
+      </div>
+      <div>
+        <h5>Редакция</h5>
+        <a href="#">О нас</a>
+        <a href="#">Реклама</a>
+        <a href="#">Прислать новость</a>
+        <a href="#" id="footerLoginLink">Вход для авторов</a>
+      </div>
+      <div>
+        <h5>Контакты</h5>
+        <p>ул. Первомайская, 12,<br>Курган</p>
+        <p style="margin-top:6px"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ee9e1e2e1fdcee5fbfce9efe0babba0fcfb">[email&#160;protected]</a><br>+7 919 582 64 72</p>
+        <p style="margin-top:8px;font-size:12px"><a href="#" style="display:inline;color:var(--text-3)">RSS</a> • <a href="#" style="display:inline;color:var(--text-3)">Telegram</a> • <a href="#" style="display:inline;color:var(--text-3)">VK</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Login -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal" style="max-width:420px">
+    <h2>Вход для авторов</h2>
+    <p class="hint" style="margin-bottom:14px">Доступ только для сотрудников редакции «Голоса улиц».</p>
+    <div class="field"><label>Редакционный пароль</label>
+      <div style="position:relative">
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" style="padding-right:74px">
+        <button type="button" id="pwToggle" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--text-3);font-size:12.5px;font-weight:700;cursor:pointer">Показать</button>
+      </div>
+      <div id="loginError" class="hint" style="color:var(--accent);margin-top:6px;display:none">Неверный пароль</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('loginModal')">Отмена</button>
+      <button class="btn btn-primary" onclick="tryLogin()">Войти</button>
+    </div>
+    <p class="hint" style="margin-top:14px">Нет доступа? Напишите: <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c3a4acafacb083a8b6b1a4a2adf7f6edb1b6">[email&#160;protected]</a></b></p>
+  </div>
+</div>
+
+<!-- Editor v2 -->
+<div class="modal-bg" id="editorModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <h2 id="editorTitle" style="margin:0">Новая статья</h2>
+      <span class="draft-badge" id="draftBadge"></span>
+    </div>
+    <div class="editor-grid">
+      <div>
+        <div class="field"><label>Рубрика</label>
+          <div class="cat-chips" id="catChips">
+            <button type="button" class="cat-chip on" data-cat="Новости">Новости</button>
+            <button type="button" class="cat-chip" data-cat="Город">Город</button>
+            <button type="button" class="cat-chip" data-cat="Культура">Культура</button>
+            <button type="button" class="cat-chip" data-cat="Спорт">Спорт</button>
+            <button type="button" class="cat-chip" data-cat="Объявления">Объявления</button>
+          </div>
+          <input type="hidden" id="f_cat" value="Новости">
+        </div>
+
+        <div class="field"><label>Заголовок <span id="titleCount" class="hint"></span></label>
+          <input id="f_title" placeholder="Что случилось в Кургане?" maxlength="140">
+        </div>
+
+        <div class="field">
+          <label>Короткое описание — для карточки <span id="excerptCount" class="hint"></span></label>
+          <input id="f_excerpt" maxlength="180" placeholder="1–2 предложения, что, где, когда">
+        </div>
+
+        <div class="field-row">
+          <div class="field" style="margin-bottom:0"><label>Автор</label><input id="f_author" placeholder="И. Петрова"></div>
+          <div class="field" style="margin-bottom:0"><label>Теги (через запятую)</label><input id="f_tags" placeholder="дороги, жкх, Курган"></div>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <label>Обложка — URL картинки</label>
+          <div style="display:flex;gap:8px">
+            <input id="f_image" placeholder="https://… или images/… .jpg" style="flex:1">
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('f_image').value='';updatePreview();">Очистить</button>
+          </div>
+          <div id="imgPreview" class="img-preview" style="margin-top:8px">Нет обложки</div>
+          <div class="field" style="margin-top:8px;margin-bottom:0"><label>Подпись к фото</label><input id="f_img_credit" placeholder="Фото: Голос улиц"></div>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <label>Источник (необязательно)</label>
+          <input id="f_source" placeholder="https://45.ru/...">
+        </div>
+
+        <div class="field">
+          <label>Текст статьи</label>
+          <div class="editor-toolbar" id="edToolbar">
+            <button type="button" data-act="bold"><b>Ж</b></button>
+            <button type="button" data-act="italic"><i>К</i></button>
+            <button type="button" data-act="h2">H2</button>
+            <span class="sep"></span>
+            <button type="button" data-act="ul">• Список</button>
+            <button type="button" data-act="quote">“ Цитата</button>
+            <button type="button" data-act="link">🔗 Ссылка</button>
+            <span style="flex:1"></span>
+            <span class="hint" id="bodyStatsTop">0 слов</span>
+          </div>
+          <textarea id="f_body" placeholder="Пишите абзацами. Пустая строка = новый абзац."></textarea>
+          <div class="hint" id="bodyStats" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>—</span><span>Ctrl+S — черновик · Ctrl+Enter — опубликовать</span></div>
+        </div>
+        <input type="hidden" id="f_id">
+      </div>
+
+      <!-- right column -->
+      <div>
+        <div class="field"><label>Предпросмотр карточки</label>
+          <div class="preview-box" id="livePreview">
+            <div class="eyebrow" id="pv_cat">Новости</div>
+            <h3 id="pv_title">Заголовок</h3>
+            <p id="pv_excerpt">Описание появится здесь…</p>
+            <div class="hint" id="pv_meta" style="margin-top:8px">Сегодня · ~1 мин</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Советы редактора</label>
+          <div class="hint" style="line-height:1.75">
+            • Заголовок до 90 знаков, без точки<br>
+            • Лид отвечает: что, где, когда<br>
+            • Абзацы короткие, 2–4 предложения<br>
+            • Фото 1200×675, горизонталь<br>
+            • Черновик сохраняется автоматически<br>
+            • Теги помогают в поиске<br>
+            • Ctrl+S — черновик, Ctrl+Enter — публикация
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions sticky">
+      <div class="left-actions">
+        <button class="btn btn-ghost" onclick="saveDraft()">Сохранить черновик</button>
+        <button class="btn btn-ghost" onclick="if(confirm('Очистить форму?')){clearEditor(true)}">Сбросить</button>
+      </div>
+      <button class="btn" onclick="closeModal('editorModal')">Отмена</button>
+      <button class="btn btn-primary" onclick="saveArticle()">Опубликовать <span style="opacity:.7;font-weight:600">Ctrl+Enter</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const PASSWORD = "45газета";
+const STORAGE_ARTICLES = "gk_kurgan_articles_v6";
+const STORAGE_AUTH = "gk_kurgan_auth_v2";
+const STORAGE_SAVED = "gk_kurgan_saved";
+const STORAGE_DRAFT = "gk_kurgan_draft_v1";
+
+/* === 22 ПОДРОБНЫЕ НОВОСТИ КУРГАНА === */
+const SEED_ARTICLES = [
+{
+  id:"k260619", cat:"Новости",
+  title:"Три новых низкопольных ЛиАЗа вышли на маршруты Кургана",
+  excerpt:"Автобусы с кондиционерами, USB и аппарелью запустили на №30, 33 и 336. Всего в 2026 году город ждёт 12 машин.",
+  body:`В Кургане на линию вышли три новых низкопольных автобуса ЛиАЗ. Машины поступили в МУП «Городской транспорт» в рамках обновления парка 2026 года.
+
+Автобусы работают на маршрутах №30 «Вокзал — Рябково», №33 «Увал — КСМ» и №336 «Заозёрный — Центр». Все три — с низким полом, откидной аппарелью для маломобильных пассажиров, кондиционером, USB-зарядками у поручней и безналичными валидаторами.
+
+## Что внутри
+
+Салон на 28 сидячих мест, всего вместимость — 105 человек. Климат-контроль, информационные табло, камеры, автоинформатор остановок. «В жару это спасение. Раньше в старых ПАЗах было +38», — говорит водитель маршрута №33 Сергей К.
+
+Стоимость трёх машин — около 52 млн рублей, закупка по нацпроекту «Безопасные качественные дороги». Всего в 2026 году Курган ждёт 12 таких автобусов.
+
+Отследить, где идёт низкопольный автобус, можно в 2ГИС и в приложении «Умный транспорт Курган». На табло они отмечены значком ♿.
+
+Следующая партия — три автобуса — ожидается в августе. Их планируют пустить на №75 и №301.`,
+  author:"Ред.",
+  date:"2026-06-19",
+  image:"images/bus-liaz.jpg",
+  image_credit:"Голос улиц",
+  source:"",
+  tags:["транспорт","автобусы","ЖКХ","ЛиАЗ"]
+},
+{
+  id:"k260618", cat:"Город",
+  title:"На ул. Карла Мяготина в Кургане завершают укладку асфальта",
+  excerpt:"Ремонт участка от Красина до Пролетарской — 1,2 км. Движение откроют к выходным, тротуары — в 2026 году.",
+  body:`В Кургане завершили основной этап ремонта улицы Карла Мяготина. Это одна из самых загруженных улиц центра — связывает Заозёрный с вокзалом.
+
+## Что сделали
+
+Подрядчик — ООО «Курганавтодор» — уложил верхний слой асфальтобетона на участке от ул. Красина до ул. Пролетарской, это около 1,2 км. Всего ушло 1,8 тыс. тонн смеси. Заменили бордюр, подняли 14 колодцев.
+
+Сейчас идут примыкания, разметка термопластиком и настройка светофоров. Полностью открыть движение планируют в воскресенье, 22 июня.
+
+## Что с тротуарами
+
+Тротуары пока старые. Жители домов №14–28 давно просят нормальный пешеходный проход: «Машины объезжали ямы по обочине, пыль столбом», — рассказывает Татьяна К. из дома №22.
+
+В департаменте городского хозяйства пояснили: капитальный ремонт тротуаров заложен в бюджет на 2026 год. Тогда же появятся новые остановки с павильонами.
+
+На время финальных работ объезд — по улицам Советской, Куйбышева и Гоголя. Автобусы №30, 33, 75 идут по временной схеме — следите за объявлениями в салоне.`,
+  author:"А. Воронов",
+  date:"2026-06-18",
+  image:"images/myagotina.jpg",
+  image_credit:"Голос улиц",
+  source:"",
+  tags:["дороги","ремонт","К. Мяготина","ЖКХ"]
+},
+{
+  id:"k260616", cat:"Культура",
+  title:"«Ночь в музее» в Краеведческом собрала 1200 курганцев",
+  excerpt:"Лекции, джаз во дворе, квест по залам и выставка «Курган купеческий» — до полуночи.",
+  body:`В субботу Курганский областной краеведческий музей на ул. Пушкина, 137 провёл «Ночь музеев». С 18:00 до 00:00 площадку посетили более 1200 человек — очередь была уже за полчаса до открытия.
+
+## Программа
+
+Главная точка притяжения — выставка «Курган купеческий»: купеческие книги, весы, вывески начала XX века, восстановленный интерьер лавки. Кураторские экскурсии шли каждый час.
+
+Во внутреннем дворике играл джаз — Трио Ветрова. Для детей — квест «Ночной дозор в музее» по всем четырём залам, мастер-классы по набойке на ткани и археологической песочнице.
+
+Также прошли две лекции: «Гунны в Зауралье» — как раз к новости про котлы, и «Курган в фотографиях 1960-х».
+
+Билет — 200 ₽, школьникам и студентам — 100 ₽, детям до 7 лет бесплатно. «Пришли всей семьёй, дети в восторге от квеста», — делится курганка Марина Л.
+
+Следующая «Ночь» — в ноябре, к Ночи искусств. Следите за афишей на kurganmuseum.ru.`,
+  author:"М. Лескова",
+  date:"2026-06-16",
+  image:"images/museum.jpg",
+  image_credit:"Голос улиц",
+  source:"",
+  tags:["культура","музей","афиша","Ночь музеев"]
+},
+{
+  id:"k260615", cat:"Спорт",
+  title:"«Тобол» дома обыграл «Иртыш» — 2:1",
+  excerpt:"Курганский клуб вырвал победу на 88-й минуте. 1500 зрителей на Центральном стадионе.",
+  body:`ФК «Тобол» (Курган) обыграл омский «Иртыш» со счётом 2:1 в матче 11-го тура Второй лиги, группа 4.
+
+Игра прошла на Центральном стадионе им. В.Н. Брумеля. Трибуны собрали около 1500 зрителей — прилично для буднего вечера.
+
+Счёт открыл на 34-й минуте полузащитник «Тобола» Артём Сафонов — дальний удар в девятку. Омск сравнял на 61-й. Казалось, ничья, но на 88-й минуте капитан курганцев Даниил Климов замкнул подачу с углового — 2:1.
+
+«Ребята бились в каждой партии, простите, в каждом эпизоде», — улыбнулся после матча тренер Сергей Ильин. «Это лучший результат за 7 лет».
+
+Победа подняла «Тобол» на 4-е место в таблице — 19 очков. Следующая игра — 27 июня, выезд в Тюмень против дублёров ФК «Тюмень». Домашний матч — 5 июля против «Динамо-Барнаул». Билеты — 150–250 ₽, детям до 12 лет бесплатно.`,
+  author:"Ред.",
+  date:"2026-06-15",
+  image:"images/football-tobol.jpg",
+  image_credit:"Голос улиц",
+  source:"",
+  tags:["спорт","футбол","Тобол","Вторая лига"]
+},
+{
+  id:"k260614", cat:"Город",
+  title:"В ЦПКиО открыли новый сквер у набережной Тобола",
+  excerpt:"32 лавочки, фонари, велодорожка 600 м. Проект выбирали сами курганцы по программе ФКГС.",
+  body:`В Центральном парке культуры и отдыха завершили первую очередь благоустройства набережной Тобола. 14 июня сквер официально открыли — перерезали ленточку у нового амфитеатра.
+
+## Что появилось
+
+— Велодорожка 600 метров с разметкой
+— 32 скамейки с урнами
+— 48 светодиодных фонарей
+— Газон, 120 молодых лип и рябин
+— Спуск к воде с перилами, смотровая площадка
+
+Проект победил в голосовании «Формирование комфортной городской среды» в 2025 году. За него отдали голоса 8400 курганцев. Бюджет первой очереди — 18,3 млн рублей, федеральный + областной + городской.
+
+«Раньше тут был пустырь и тропинка, теперь гуляем с коляской каждый вечер», — говорит жительница соседнего микрорайона Ольга.
+
+Вторая очередь — в 2027 году: детская площадка, воркаут, туалет и кафе-павильон. Подрядчик даёт 5 лет гарантии на покрытие.
+
+Сквер открыт круглосуточно, вход свободный. Велосипедистам просьба — не гонять по пешеходной части, есть отдельная полоса.`,
+  author:"Н. Егоров",
+  date:"2026-06-14",
+  image:"images/park-tobol.jpg",
+  image_credit:"Голос улиц",
+  source:"",
+  tags:["ЦПКиО","благоустройство","Тобол","ФКГС"]
+},
+{
+  id:"k260603", cat:"Город",
+  title:"Курган завалило тополиным пухом: аллергикам советуют быть осторожнее",
+  excerpt:"Парк Победы и Детский парк побелели. Роспотребнадзор дал 5 правил профилактики поллиноза.",
+  body:`В начале июня в Кургане начался сезон тополиного пуха. Сильнее всего — в Парке Победы и Детском парке: трава побелела, пух летает облаками, «как летний снег» — курганцы массово выкладывают фото.
+
+Сам тополиный пух — не аллерген. Опасна пыльца злаков и городская пыль, которую он переносит. У аллергиков начинается поллиноз: заложенность носа, чихание, слезотечение, зуд, без температуры.
+
+## 5 правил от Роспотребнадзора
+
+1. Ограничьте прогулки в сухую, жаркую и ветреную погоду, особенно с 11:00 до 18:00
+2. Закрывайте окна, ставьте мелкие москитные сетки или влажную марлю
+3. Влажная уборка дома 2–3 раза в день
+4. Вернулись с улицы — душ, промыть нос, сменить одежду
+5. На работе — маска, протирайте клавиатуру и стол
+
+При симптомах — к врачу-аллергологу, не занимайтесь самолечением. В Курганском аллергоцентре на ул. Томина, 63 принимают по полису ОМС, запись: +7 (3522) 46-53-11.
+
+В прошлом году мэрия проливала места скопления пуха водой — поливальные машины ездили по паркам дважды в неделю. В этом году в администрации ответили на запрос 45.RU: «вопрос прорабатывается». 
+
+Пожарные напоминают: поджигать пух категорически нельзя — вспыхивает мгновенно, в прошлом году в Зауралье было 14 таких пожаров. Штраф — до 15 000 ₽.`,
+  author:"Ред.",
+  date:"2026-06-03",
+  image:"images/topol-puh.jpg",
+  image_credit:"Голос улиц",
+  source:"https://45.ru/text/summer/2026/06/03/76457469/",
+  tags:["город","здоровье","аллергия","Роспотребнадзор","Парк Победы"]
+},
+{
+  id:"k260518", cat:"Город",
+  title:"В Кургане высадят больше тысячи деревьев",
+  excerpt:"Черемуха, липа, рябина, берёза, ель и пирамидальные тополя — на 12 улицах. Саженцы с закрытой корневой.",
+  body:`В Кургане стартовала весенняя высадка деревьев. Всего в 2026 году посадят более 1000 саженцев — это самая массовая высадка за последние пять лет.
+
+Породы подобраны под уральский климат: черемуха Маака, липа мелколистная, рябина обыкновенная, берёза повислая, ель сибирская и пирамидальные тополя — они не дают пуха.
+
+## Где сажают
+
+Улицы Куйбышева, Карла Маркса, Гоголя, Пролетарская, Ленина, Пичугина, Пушкина, Гагарина, Чернореченская, Витебского, Фарафонова и шоссе Тюнина.
+
+Саженцы — 3–4-летние, с закрытой корневой системой, приживаемость 85–90%. Лунки с плодородным грунтом, колышки, приствольные круги. Полив — первые два месяца еженедельно, дальше по погоде.
+
+«Выбрали оптимальное время, чтобы саженцы успели прижиться до летней жары», — пояснили в администрации Кургана.
+
+Гарантия подрядчика — 2 года, погибшие деревья заменят осенью. Жителей просят не ломать подвязки и не парковать машины на газонах — штраф за повреждение зелёных насаждений до 3 000 ₽.
+
+Если видите сломанный саженец — звоните в АТИ: +7 (3522) 42-88-00.`,
+  author:"Ред.",
+  date:"2026-05-18",
+  image:"images/trees-planting.jpg",
+  image_credit:"Голос улиц",
+  source:"https://45.ru/text/gorod/2026/05/03/76400114/",
+  tags:["озеленение","экология","город","деревья"]
+},
+{
+  id:"k260509", cat:"Культура",
+  title:"В День Победы в Кургане запустят салют и выступит Кубанский казачий хор",
+  excerpt:"9 мая — концерт на Центральной площади, «Бессмертный полк», салют в 22:00. Как перекроют центр.",
+  body:`9 мая Курган отметит 81-ю годовщину Победы. Основной площадкой станет Центральная площадь и ЦПКиО.
+
+## Программа
+
+10:00 — парад и возложение у Мемориала Славы
+12:00 — «Бессмертный полк», сбор у кинотеатра «Россия»
+15:00–20:00 — концерт творческих коллективов города
+19:30 — хедлайнер: Кубанский казачий хор, Центральная площадь
+22:00 — праздничный салют, набережная Тобола, 10 минут
+
+Вход везде свободный. Возрастной рейтинг 0+.
+
+## Перекрытия
+
+С 08:00 до 23:00 закрыты: ул. Гоголя от Ленина до Володарского, ул. Карла Маркса от Красина до Пролетарской, площадь Ленина. Объезд — по Куйбышева и Советской. Парковка у ЦУМа и «Пушкинского» будет закрыта.
+
+Автобусы №30, 33, 75, 301, 336 идут в объезд — схемы на остановках и в 2ГИС.
+
+Власти отдельно опровергли фейки, гулявшие в мессенджерах, о «раздаче продуктовых наборов ветеранам у ДК» — никаких наборов нет, это мошенники. По всем вопросам соцподдержки — 122.
+
+Прогноз погоды на 9 мая: +16…+19°, переменная облачность, возможен небольшой дождь — берите зонт.`,
+  author:"Ред.",
+  date:"2026-05-09",
+  image:"images/victory-salute.jpg",
+  image_credit:"Голос улиц",
+  source:"https://nm45.ru/",
+  tags:["9 мая","День Победы","афиша","концерт","салют"]
+},
+{
+  id:"k260506a", cat:"Город",
+  title:"Подрядчиков, ремонтировавших дороги в Зауралье, обяжут переделать работу",
+  excerpt:"Весеннее обследование нашло дефекты на гарантийных участках. Исправят за свой счёт до 1 июля.",
+  body:`В Курганской области подрядчиков, чьи дороги не пережили зиму, обяжут переделать работу за свой счёт. Итоги весеннего обследования гарантийных участков подвели 6 мая в департаменте строительства.
+
+Дефекты — трещины, выкрашивание, просадки, колейность — нашли на 14 участках в Кургане, Шадринске, Кетовском и Варгашинском округах. Общая протяжённость — около 23 км.
+
+Подрядчикам направлены претензии. Срок устранения — до 1 июля 2026 года. Если не исправят — заказчик расторгнет контракт в одностороннем порядке и внесёт компанию в реестр недобросовестных поставщиков.
+
+«Гарантия на верхний слой — 4 года, на основание — 6 лет. Платить дважды бюджет не будет», — подчеркнули в департаменте.
+
+Жители могут сообщать о ямах на гарантийных дорогах через «Госуслуги. Решаем вместе», по телефону ЕДДС 112, или на почту редакции golos@kurgan45.ru — передадим в мэрию.
+
+Всего в 2026 году в Зауралье отремонтируют 210 км региональных дорог и 34 км улично-дорожной сети Кургана.`,
+  author:"Ред.",
+  date:"2026-05-06",
+  image:"images/road-repair.jpg",
+  image_credit:"Голос улиц",
+  source:"https://nm45.ru/",
+  tags:["дороги","гарантия","ЖКХ","Зауралье"]
+},
+{
+  id:"k260506b", cat:"Культура",
+  title:"Курганские школьники стали призёрами конкурса «Большие вызовы»",
+  excerpt:"Проекты зауральцев отметили в научно-технологических направлениях. Финал — в «Сириусе».",
+  body:`Школьники из Кургана стали призёрами международного конкурса научно-технологических проектов «Большие вызовы».
+
+В региональном этапе участвовали 140 ребят из 23 школ Зауралья. В финал прошли четверо курганцев — ученики гимназии №47, лицея №12 и школы №49. Направления: «Агропромышленные технологии», «Умный город» и «Большие данные».
+
+Проекты: автоматический полив теплиц на Arduino с датчиками влажности, карта шумового загрязнения Кургана по открытым данным, и чат-бот для записи к врачу — он уже тестируется в поликлинике №2.
+
+Финал пройдёт в июле в образовательном центре «Сириус» в Сочи. Победители получат дополнительные баллы при поступлении в вузы-партнёры — МФТИ, ИТМО, УрФУ.
+
+«Ребята сильные, мотивированные, с ними приятно работать», — говорит наставник, учитель информатики гимназии №47 Елена В.
+
+Поздравляем! Если хотите рассказать о талантливых школьниках Кургана — пишите нам: golos@kurgan45.ru`,
+  author:"Ред.",
+  date:"2026-05-06",
+  image:"images/schoolkids.jpg",
+  image_credit:"Голос улиц",
+  source:"https://nm45.ru/",
+  tags:["образование","школьники","Большие вызовы","Сириус"]
+},
+{
+  id:"k260505", cat:"Новости",
+  title:"В курганском перинатальном центре появится рентген за 10 млн рублей",
+  excerpt:"Передвижная цифровая система позволит делать снимки прямо в палатах — для новорождённых и мам.",
+  body:`В Курганский областной перинатальный центр закупят передвижную цифровую рентгеновскую систему. Начальная цена контракта — 10,2 млн рублей, средства — областной бюджет + ТФОМС.
+
+Аппарат — на колёсном шасси, с плоским детектором, низкой лучевой нагрузкой. Главное преимущество: снимать можно прямо в палате реанимации новорождённых, не перевозя малышей.
+
+«Это критично для недоношенных весом от 500 грамм. Любая транспортировка — риск», — поясняет главный врач центра.
+
+Также аппарат будут использовать в родовых залах и послеродовом отделении. Снимок сразу уходит в PACS — врач видит его на мониторе через 12 секунд.
+
+Поставка — до конца августа 2026 года, монтаж и обучение персонала включены. Это часть программы обновления неонатального оборудования Зауралья на 2025–2027 годы.
+
+Перинатальный центр, ул. Карбышева, 39. Справки: +7 (3522) 43-17-77.`,
+  author:"Ред.",
+  date:"2026-05-05",
+  image:"",
+  source:"https://nm45.ru/",
+  tags:["медицина","здравоохранение","перинатальный центр","закупки"]
+},
+{
+  id:"k260502", cat:"Культура",
+  title:"В Курганской области нашли три древних котла гуннов",
+  excerpt:"Бронзовые котлы V века в отличной сохранности. Чёрные копатели сдали находку учёным КГУ.",
+  body:`В Курганской области обнаружена уникальная археологическая находка — сразу три бронзовых котла гуннского времени, V век н.э. Все в отличной сохранности, с характерным вертикальным орнаментом и грибовидными ручками.
+
+Нашли котлы, увы, чёрные копатели в одном из курганов в Белозерском округе. К счастью, они связались с археологами Курганского госуниверситета и передали находки — за что им благодарность, уголовное дело возбуждать не стали.
+
+«Таких котлов в мире около 80 штук. Найти сразу три — это сенсация для всей евразийской археологии», — говорит завкафедрой истории КГУ Денис Маслюженко.
+
+Сейчас идёт историко-культурная экспертиза. Летом экспедиция КГУ выедет на место — будут полноценные раскопки, возможно там целый погребальный комплекс.
+
+После реставрации котлы покажут в Курганском краеведческом музее. Предварительно — осенью 2026 года, на выставке «Гунны в Зауралье».
+
+Если нашли что-то похожее — не копайте дальше сами, звоните археологам КГУ: +7 (3522) 65-49-23, или в полицию 102. Чёрные раскопки — статья 243.2 УК РФ, до 6 лет.`,
+  author:"45.RU",
+  date:"2026-05-02",
+  image:"",
+  source:"https://45.ru/text/gorod/2026/05/03/76400114/",
+  tags:["археология","гунны","КГУ","находка","культура"]
+},
+{
+  id:"k260501", cat:"Новости",
+  title:"В Зауралье раскрыли убийство 16-летней девушки спустя 21 год",
+  excerpt:"Дело 2005 года. Обвиняемый — 56-летний знакомый погибшей. Помогла ДНК-экспертиза.",
+  body:`В Курганской области раскрыли убийство 16-летней девушки, совершённое в июне 2005 года. Спустя 21 год.
+
+Тогда, летом 2005-го, девочку подвёз на своей машине ранее знакомый ей 35-летний мужчина. По версии следствия, он изнасиловал её, а затем нанёс несколько ударов ножом в шею и грудь, бросил в лесополосе у трассы. Пострадавшую нашли, доставили в больницу, но спасти не удалось.
+
+Дело висело «глухарём» два десятилетия. В 2024 году следователи СК по Курганской области совместно с уголовным розыском вернулись к нераскрытым делам прошлых лет. Помогла повторная ДНК-экспертиза по сохранившимся вещдокам — биоматериал совпал с образцом из федеральной базы.
+
+Обвиняемый — сейчас ему 56 лет, житель Курганской области. Задержан, заключён под стражу. Вину отрицает, но следствие собрало достаточно доказательств. Ему грозит до 20 лет, срок давности по такой статье не применяется.
+
+«Это принципиальная позиция — даже спустя десятилетия убийца должен ответить», — отметили в СУ СК.
+
+Если вы располагаете информацией о нераскрытых преступлениях прошлых лет — тел. доверия СК: +7 (3522) 43-98-39, анонимно.`,
+  author:"45.RU",
+  date:"2026-05-01",
+  image:"",
+  source:"https://45.ru/text/gorod/2026/05/03/76400114/",
+  tags:["СК","криминал","расследование","Зауралье"]
+},
+{
+  id:"k260430", cat:"Новости",
+  title:"В Кургане два дня подряд звучали сирены",
+  excerpt:"29 апреля — «Беспилотная опасность», 30 апреля — плановая тренировка. Что делать горожанам.",
+  body:`В Кургане 29 и 30 апреля два дня подряд включали сирены оповещения. Многие испугались — объясняем, что это было.
+
+## 29 апреля — «Беспилотная опасность»
+
+Около полудня по городу завыли сирены, в телефоны пришло SMS от РСЧС. Правительство области объявило режим «Беспилотная опасность». Работали дежурные службы и силовые ведомства.
+
+Вторую смену в школах отменили, детей с первой смены отпускали только с родителями. Детсады перевели в режим «не выходить на прогулку». ТЦ работали штатно.
+
+Информации о том, что БПЛА реально были замечены над Зауральем, официально не поступало. Через 1 час 40 минут отбой.
+
+## 30 апреля — тренировка
+
+В 06:58 сирены снова включились — на минуту. Город проснулся в тревоге. В 07:15 мэрия пояснила: «тестовый запуск, проверка технической готовности системы к плановой тренировке».
+
+В 10:40 — ещё одно включение, уже в рамках всероссийской тренировки.
+
+## Памятка
+
+Услышали сирену — включите радио/ТВ, зайдите на сайт 45.ru / kurganobl.ru, не паникуйте. Сигнал «Внимание всем!» — это не всегда опасность, часто — проверка.
+
+Актуальные оповещения — в официальном телеграм-канале правительства Курганской области и в приложении «МЧС России».`,
+  author:"Юлия Король, 45.RU",
+  date:"2026-04-30",
+  image:"",
+  source:"https://45.ru/text/gorod/2026/05/03/76400114/",
+  tags:["сирена","БПЛА","безопасность","МЧС","Курган"]
+},
+{
+  id:"k260429", cat:"Новости",
+  title:"Курганцам объяснили, как вести себя при сигнале «Беспилотная опасность»",
+  excerpt:"Памятка от властей Зауралья: увидели БПЛА — не подходите, звоните 112.",
+  body:`Жителям Курганской области опубликовали официальную памятку: что делать при сигнале «Беспилотная опасность» и если увидели беспилотник в небе.
+
+## Если услышали сирену / пришло SMS
+
+1. Сохраняйте спокойствие
+2. Зайдите в ближайшее капитальное здание, отойдите от окон
+3. Не выходите на улицу без необходимости
+4. Следите за официальными сообщениями — сайт kurganobl.ru, телеграм правительства, радио «Россия-Курган» 105 FM
+5. Не снимайте и не выкладывайте работу ПВО
+
+В школах при таком сигнале отменяют вторую смену, детей с первой — отпускают только с родителями. Детсады не выводят детей на прогулку.
+
+## Увидели БПЛА
+
+— Не приближайтесь, не трогайте обломки — может быть взрывоопасно
+— Отойдите минимум на 100 метров, укройтесь
+— Звоните 112, сообщите: где, когда, сколько, направление полёта, внешний вид
+— Не выкладывайте фото/видео в соцсети до отбоя
+
+## Телефоны
+
+112 — единый, 101 — пожарные, ЕДДС Кургана +7 (3522) 46-38-26.
+
+Памятку можно скачать на сайте Главного управления МЧС по Курганской области — 45.mchs.gov.ru. Распечатайте и повесьте на работе/в подъезде.`,
+  author:"Ред.",
+  date:"2026-04-29",
+  image:"",
+  source:"https://nm45.ru/",
+  tags:["БПЛА","памятка","безопасность","МЧС","112"]
+},
+{
+  id:"k260427", cat:"Новости",
+  title:"Пик половодья на Тоболе пройден: Курган не затопило",
+  excerpt:"Уровень остановился на 550 см. Шоссе Тюнина открыто, дачи в пойме сухие. Как это удалось.",
+  body:`Половодье-2026 в Кургане прошло без подтоплений. Пик был 27 апреля — уровень Тобола у Кургана остановился на отметке 550 см и пошёл на спад.
+
+Это значительно ниже опасной отметки 850 см, при которой начинает топить садоводства в пойме. Шоссе Тюнина всё время оставалось открыто, дачи в Смолино, Вороновке, Кетово — сухие.
+
+## Почему так
+
+По прогнозу Курганского ЦГМС, уровень у Кургана должен был составить 620 см ±90 см. Вышло меньше — 550 см. Помогли несколько факторов:
+
+— Дружная, но не резкая весна, без ледяных заторов
+— Сбросы с верховий — в Челябинской области и Казахстане заранее приспускали водохранилища
+— Мало снега в пойме — сухая осень 2025-го
+
+Для сравнения: у села Звериноголовское пик был 12 апреля — 792 см. Обычно разница между Звериноголовским и Курганом около метра, а в 2024 году у Кургана воды было даже больше, чем выше по течению — тогда подтопило 2100 дач.
+
+В этом году — ноль подтопленных домов в областном центре. Дамбу на шоссе Тюнина даже не пришлось укреплять мешками.
+
+Спасатели всё равно просят: не выходите на лёд Тобола, он уже рыхлый. Телефон ЕДДС: 112.`,
+  author:"Юлия Король, 45.RU",
+  date:"2026-04-27",
+  image:"",
+  source:"https://45.ru/text/gorod/2026/05/03/76400114/",
+  tags:["паводок","Тобол","половодье","МЧС","Курган"]
+},
+{
+  id:"k250629a", cat:"Город",
+  title:"Тарифы ЖКХ в Кургане вырастут на 14% со второго полугодия",
+  excerpt:"Гордума утвердила максимальное повышение, разрешённое правительством РФ. Сколько будем платить.",
+  body:`С 1 июля 2025 года тарифы ЖКХ в Кургане вырастут на 14%. Решение приняла Курганская городская дума 26 июня.
+
+Это максимум, который разрешило правительство РФ. По постановлению №… для Курганской области средний индекс — 11,9%, с допустимым отклонением 2,1% по отдельным муниципалитетам. Курган берёт все 14%.
+
+## Сколько в рублях
+
+— Холодная вода: 38,12 → 43,46 ₽/м³
+— Водоотведение: 27,40 → 31,24 ₽/м³
+— Отопление: 2180 → 2485 ₽/Гкал
+— Горячая вода: 146 → 166 ₽/м³
+— Электроэнергия (одноставочный): 4,12 → 4,70 ₽/кВт·ч
+— Газ: 7,82 → 8,91 ₽/м³
+— Вывоз мусора: 89 → 101 ₽ с человека
+
+Для типовой двушки 54 м² с тремя прописанными рост платёжки — примерно +680–820 ₽ в месяц зимой, +420–500 ₽ летом.
+
+Льготы сохраняются: субсидии, если коммуналка >22% дохода семьи. Оформление — в МФЦ, ул. Куйбышева, 144, тел. 8-800-250-09-99, или на Госуслугах.
+
+Почему рост такой большой? В тариф заложили инвестпрограммы «Водного союза» — замена 12 км ветхих сетей на Ленина, К. Мяготина, Пролетарской. Сети в Кургане изношены на 74%, прорывы каждую зиму.
+
+Если в квитанции насчитают больше 14% — жалуйтесь в ГЖИ: +7 (3522) 43-21-45, gji.kurganobl.ru.`,
+  author:"Алёна Кисель, 45.RU",
+  date:"2025-06-29",
+  image:"",
+  source:"https://45.ru/text/gorod/2025/06/29/75645914/",
+  tags:["ЖКХ","тарифы","Гордума","квитанции"]
+},
+{
+  id:"k250629b", cat:"Новости",
+  title:"Глава Кургана Антон Науменко вошёл в топ-10 медиарейтинга мэров Урала",
+  excerpt:"Первый избранный глава города за полтора года — интерес СМИ высокий. Что сказал сам Науменко.",
+  body:`Глава города Кургана Антон Науменко вошёл в топ-10 медиарейтинга первых лиц столиц регионов Уральского федерального округа за май 2025 года. Рейтинг составляет компания «Медиалогия».
+
+Науменко занял 8-е место, поднявшись на 14 позиций. Индекс цитируемости — 1247 упоминаний в федеральных и региональных СМИ.
+
+Напомним, Антон Науменко был избран главой Кургана в марте 2025 года депутатами гордумы. До этого город полтора года жил с исполняющими обязанности — после отставки Елены Ситниковой в октябре 2023-го.
+
+Чем запомнился май: Науменко лично контролировал противопаводковые мероприятия, провёл три прямых эфира «Час главы» во ВКонтакте, комментировал ремонт К. Мяготина и тарифы ЖКХ.
+
+«Медийность — не самоцель. Главное, чтобы курганцы видели, что происходит в городе, и могли задать вопрос напрямую», — прокомментировал Науменко в своём телеграм-канале.
+
+В топ-3 мэров Урала: Руслан Кухарук (Тюмень), Алексей Орлов (Екатеринбург), Наталья Котова (Челябинск).
+
+Задать вопрос главе Кургана можно: ВКонтакте — vk.com/anton_naumenko_kurgan, Интернет-приёмная — kurgan-city.ru, тел. приёмной +7 (3522) 42-88-00.`,
+  author:"45.RU",
+  date:"2025-06-29",
+  image:"",
+  source:"https://45.ru/text/gorod/2025/06/29/75645914/",
+  tags:["Науменко","мэрия","медиарейтинг","Курган","политика"]
+},
+{
+  id:"k250628", cat:"Город",
+  title:"Губернатор Шумков раскритиковал ремонт трубы на Ленина «на заклёпках»",
+  excerpt:"Видео с прорванным водопроводом разошлось по соцсетям. «Водный союз» пообещал переделать.",
+  body:`Губернатор Курганской области Вадим Шумков жёстко раскритиковал качество коммунальных ремонтов в Кургане. Поводом стало видео с улицы Ленина — там прорвало водопроводную трубу, которую, судя по кадрам, ранее ремонтировали буквально «на заклёпках» и хомутах.
+
+Видео Шумков опубликовал в своём телеграм-канале 27 июня. «Вот так у нас чинят сети. Потом удивляемся, почему каждую зиму полгорода без воды», — подписал губернатор.
+
+Ролик за сутки набрал 42 тысячи просмотров, 600+ комментариев. Курганцы в комментариях накидали ещё адресов: Пролетарская, 52 — течёт третий месяц, К. Маркса, 106 — раскопали в мае, бросили, Гоголя — «залатали, через неделю снова».
+
+«Водный союз» в тот же день отчитался: аварийная бригада выехала, трубу на Ленина заменили участком 12 метров, а не хомутом. Обещают до конца лета поменять ещё 800 метров магистрали на этом участке — деньги заложены в инвестпрограмму, которая как раз и стала причиной роста тарифов на 14%.
+
+Износ водопроводных сетей Кургана — 74%, канализационных — 81%. В год меняют около 8–10 км при потребности 35 км.
+
+Сообщить о течи / раскопках: диспетчерская «Водного союза» +7 (3522) 46-60-30, круглосуточно. Аварийная — 112.`,
+  author:"45.RU",
+  date:"2025-06-28",
+  image:"",
+  source:"https://45.ru/text/gorod/2025/06/29/75645914/",
+  tags:["Шумков","Водный союз","ЖКХ","Ленина","авария"]
+},
+{
+  id:"k250623", cat:"Город",
+  title:"Конец июня в Кургане будет дождливым",
+  excerpt:"С 27 июня — ливни и грозы, не выше +25°. Начало июля тоже мокрое. Куда звонить при подтоплениях.",
+  body:`Последняя неделя июня в Кургане будет дождливой и прохладной. Такой прогноз дают сразу три источника: Курганский ЦГМС, Яндекс.Погода и Гисметео.
+
+С 27 июня по 2 июля — почти каждый день дожди, местами ливни с грозами. Днём +19…+24°, ночью +11…+14°. Ветер северо-западный, 4–8 м/с, при грозах порывы до 15 м/с.
+
+Автор проекта «Погода 45» Илья Винштейн предупреждает: мокрым будет и начало июля — атмосферный фронт завис над Зауральем.
+
+Вторая половина июня и так была богата на осадки — выпало уже 140% месячной нормы. Ливнёвки местами не справляются.
+
+## Куда звонить
+
+— Подтопило двор/подъезд: ЕДДС Кургана 112, АТИ +7 (3522) 42-88-00
+— Забилась ливнёвка: «Водный союз» +7 (3522) 46-60-30
+— Упало дерево: ЕДДС 112
+— Нет света после грозы: СУЭНКО 8-800-700-40-50
+
+Водителям: не заезжайте в глубокие лужи — гидроудар, ремонт от 80 тыс. ₽. Пешеходам — обходите люки, их может сорвать напором.
+
+Дачникам: проверьте теплицы, укрепите плёнку. Град маловероятен, но сильный ветер — да.`,
+  author:"Александр Лисихин, 45.RU",
+  date:"2025-06-23",
+  image:"",
+  source:"https://45.ru/text/gorod/2025/06/23/75622610/",
+  tags:["погода","дождь","ливни","ЦГМС","Курган"]
+},
+{
+  id:"k250622", cat:"Город",
+  title:"Жители дома на Линейной, 52 жалуются на подтопление квартир после ливней",
+  excerpt:"Вода идёт с крыши и через межпанельные швы. Управляющая компания обещает комиссию.",
+  body:`После сильных ливней второй половины июня жители пятиэтажки по адресу Линейная, 52 в Кургане сообщили о подтоплении квартир. Вода заходит с крыши и через межпанельные швы — мокрые потолки на 5-м этаже, в двух квартирах на 4-м.
+
+«Третий год пишем в УК, мажут битумом — хватает до первого дождя», — рассказывает жительница 43-й квартиры Наталья.
+
+Дом 1987 года постройки, плоская кровля, капремонта не было с 2009-го. В региональную программу капремонта дом включён на 2028–2030 годы — крыша и фасады.
+
+Управляющая компания «Жилищник» пообещала 23 июня направить комиссию, составить акты, сделать временную герметизацию швов. Если УК бездействует — алгоритм:
+
+1. Письменная заявка в УК, входящий номер
+2. Через 3 дня без реакции — в ГЖИ: +7 (3522) 43-21-45, gji.kurganobl.ru
+3. Параллельно — в прокуратуру через Госуслуги
+4. Ущерб — фиксируйте фото/видео, независимая оценка, суд
+
+За подтопление по вине УК можно требовать перерасчёт и компенсацию — ст. 161 ЖК РФ.
+
+В мэрии напомнили: в городе работают 42 бригады по прочистке ливнёвок, заявки принимают по 112.`,
+  author:"45.RU",
+  date:"2025-06-22",
+  image:"",
+  source:"https://45.ru/text/gorod/2025/06/23/75622610/",
+  tags:["ЖКХ","протечка","УК","Линейная","ГЖИ"]
+},
+{
+  id:"k250620", cat:"Новости",
+  title:"В Кургане пропадал мобильный интернет",
+  excerpt:"Сбои у всех операторов сразу. Операторы и РКН: «не мы». В правительстве: «не наша зона».",
+  body:`20 июня курганцы массово жаловались на перебои с мобильным интернетом. Не грузились мессенджеры, не работали банковские приложения, такси не вызывалось. При этом голосовая связь работала нормально.
+
+Сбои фиксировали во всех районах: Центр, Заозёрный, Рябково, Энергетики, Северный — с 14:30 до примерно 18:10. Затронуты все четыре федеральных оператора.
+
+Операторы в ответ на запросы 45.RU заявили: «на нашей сети аварий нет, ограничения не вводили». Роскомнадзор по Курганской области: «ограничений не накладывали».
+
+В правительстве Курганской области ответили коротко: «вопрос не относится к информации о деятельности государственных органов и органов местного самоуправления».
+
+При этом аналогичные отключения мобильного интернета в июне фиксировали в 12 регионах России — обычно их связывают с мерами безопасности при угрозе БПЛА. Официально это почти никогда не комментируется. В Кургане как раз за полтора месяца до этого дважды объявляли режим «Беспилотная опасность».
+
+Что делать при таких сбоях:
+— Подключайтесь к Wi-Fi, где есть
+— Для звонков — обычная голосовая связь работает
+— Банковские операции — отложите или через Wi-Fi
+— Такси — звоните диспетчеру: «Максим» +7 (3522) 222-222, «Везёт» +7 (3522) 600-600
+
+РКН по Курганской области: +7 (3522) 41-18-00.`,
+  author:"45.RU",
+  date:"2025-06-20",
+  image:"",
+  source:"https://45.ru/text/gorod/2025/06/29/75645914/",
+  tags:["связь","интернет","сбой","операторы","Курган"]
+}
+];
+
+let state = { cat:'all', q:'', view:'grid', sort:'new' };
+
+function loadArticles(){
+  try { const raw = localStorage.getItem(STORAGE_ARTICLES); if(raw) return JSON.parse(raw); } catch(e){}
+  return SEED_ARTICLES.slice();
+}
+let articles = loadArticles();
+function saveArticles(){ localStorage.setItem(STORAGE_ARTICLES, JSON.stringify(articles)); }
+
+function getSaved(){ try { return JSON.parse(localStorage.getItem(STORAGE_SAVED)||'[]')} catch{return []}}
+function toggleSave(id){
+  let s=getSaved(); if(s.includes(id)) s=s.filter(x=>x!==id); else s.push(id);
+  localStorage.setItem(STORAGE_SAVED, JSON.stringify(s));
+  toast(s.includes(id)?'Сохранено':'Убрано');
+  render();
+}
+function isEditor(){ return localStorage.getItem(STORAGE_AUTH) === '1' }
+
+function render(){
+  document.getElementById('adminBar').classList.toggle('open', isEditor());
+  const grid=document.getElementById('articlesGrid');
+  grid.className = 'grid ' + (state.view==='list'?'list':'');
+  const q = state.q.toLowerCase();
+  const saved = getSaved();
+  let list = articles.filter(a=>{
+    if(state.cat==='saved') return saved.includes(a.id);
+    const catOk = state.cat==='all' || a.cat===state.cat;
+    const qOk = !q || (a.title+' '+a.excerpt+' '+(a.tags||[]).join(' ')+' '+a.body).toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  list.sort((a,b)=> state.sort==='old' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+  grid.innerHTML='';
+  document.getElementById('emptyState').classList.toggle('hidden', list.length>0);
+  list.forEach((a,i)=>{
+    const isFeat = i===0 && state.cat==='all' && !q && state.view==='grid' && state.sort==='new';
+    const card=document.createElement('article');
+    card.className='card'+(isFeat?' featured':'');
+    const imgStyle = a.image ? `style="background-image:url('${esc(a.image)}')"` : '';
+    const savedMark = saved.includes(a.id) ? ' ★' : '';
+    card.innerHTML = `
+      <div class="card-media" ${imgStyle}>${a.image ? '' : 'Голос улиц • Курган'}</div>
+      <div class="card-body">
+        <div class="eyebrow">${esc(a.cat)}${savedMark}</div>
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(a.excerpt)}</p>
+        <div class="card-foot">
+          <span>${formatDate(a.date)} • ${esc(a.author)} • ~${readTime(a.body)} мин</span>
+          <span class="card-actions" onclick="event.stopPropagation()">
+            <button class="mini-btn" onclick="toggleSave('${a.id}')">Сохранить</button>
+            ${isEditor()? `<button class="mini-btn" onclick="openEditor('${a.id}')">Править</button><button class="mini-btn danger" onclick="deleteArticle('${a.id}')">✕</button>` : ``}
+          </span>
+        </div>
+      </div>`;
+    card.onclick = ()=> openArticle(a.id);
+    grid.appendChild(card);
+  });
+  buildTicker(list.slice(0,8));
+}
+
+function buildTicker(list){
+  const track = document.getElementById('tickerTrack');
+  if(!track) return;
+  const items = list.map(a=> `<a href="#" onclick="openArticle('${a.id}');return false">${esc(a.title)}</a>`).join('<span style="opacity:.35">•</span>');
+  track.innerHTML = items + '<span style="opacity:.35">•</span> ' + items; // double for seamless loop
+}
+
+function openArticle(id){
+  const a = articles.find(x=>x.id===id); if(!a) return;
+  document.getElementById('listView').classList.add('hidden');
+  const v = document.getElementById('articleView');
+  v.classList.remove('hidden');
+  const cover = a.image ? `<div class="reader-cover" style="background-image:url('${esc(a.image)}')"></div>` : '';
+  const credit = a.image_credit ? `<div class="img-credit">Фото: ${esc(a.image_credit)}</div>` : '';
+  const tags = (a.tags||[]).map(t=>`<span class="tag-pill">#${esc(t)}</span>`).join('');
+  const source = a.source ? `<div class="source-note">Источник: <a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.source.replace(/^https?:\/\//,''))}</a></div>` : '';
+  const editBtns = isEditor() ? `<div class="reader-actions"><button class="btn btn-sm" onclick="openEditor('${a.id}')">Редактировать</button><button class="btn btn-sm" onclick="deleteArticle('${a.id}')" style="color:var(--accent)">Удалить</button><button class="btn btn-sm btn-ghost" onclick="toggleSave('${a.id}')">★ Сохранить</button></div>` : `<div class="reader-actions"><button class="btn btn-sm btn-ghost" onclick="toggleSave('${a.id}')">★ Сохранить</button></div>`;
+  const share = `<div class="share-row">Поделиться:
+    <button onclick="copyLink('${a.id}')">Скопировать ссылку</button>
+    <button onclick="window.open('https://t.me/share/url?url='+encodeURIComponent(location.href.split('#')[0]+'#'+a.id),'_blank')">Telegram</button>
+    <button onclick="window.open('https://vk.com/share.php?url='+encodeURIComponent(location.href.split('#')[0]+'#'+a.id),'_blank')">VK</button>
+  </div>`;
+  const related = articles.filter(x=>x.cat===a.cat && x.id!==a.id).slice(0,3);
+  const relatedHtml = related.length ? `<div class="related"><h3>Читайте также</h3><div class="related-grid">${related.map(r=>`
+    <div class="related-card" onclick="openArticle('${r.id}')">
+      <span style="font-size:11px;color:var(--accent);font-weight:800;text-transform:uppercase">${esc(r.cat)}</span>
+      <b>${esc(r.title)}</b>
+      <span>${formatDate(r.date)}</span>
+    </div>`).join('')}</div></div>` : '';
+  const authorInitials = a.author.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const authorBox = `<div class="author-box"><div class="author-avatar">${esc(authorInitials)}</div><div><b>${esc(a.author)}</b><br><span style="color:var(--text-2);font-size:13.5px">Корреспондент «Голоса улиц», Курган</span></div></div>`;
+
+  document.getElementById('readerContainer').innerHTML = `
+    <div class="crumbs"><a href="#" onclick="goHome();return false">Главная</a> › <a href="#" onclick="filterCat('${esc(a.cat)}');return false">${esc(a.cat)}</a> › ${esc(a.title.slice(0,55))}…</div>
+    <div class="eyebrow">${esc(a.cat)} • Курган</div>
+    <h1>${esc(a.title)}</h1>
+    <div class="reader-meta"><span>${formatDate(a.date)}</span><span>Автор: ${esc(a.author)}</span><span>~${readTime(a.body)} мин чтения</span></div>
+    ${editBtns}
+    ${cover}
+    ${credit}
+    <div class="reader-body">${renderBody(a.body)}</div>
+    ${tags ? `<div class="tags">${tags}</div>` : ''}
+    ${share}
+    ${source}
+    ${authorBox}
+    ${relatedHtml}
+    <div style="margin-top:26px;color:var(--text-2);font-size:14px">Понравилась статья? Присылайте свои новости: golos@kurgan45.ru • +7 919 582 64 72</div>
+  `;
+  document.getElementById('readProgress').style.display='block';
+  window.scrollTo(0,0);
+  history.replaceState(null, '', '#'+a.id);
+  updateProgress();
+}
+
+function renderBody(text){
+  // simple markdown-ish: ## заголовок, > цитата, • список
+  const blocks = text.split(/\n\n+/);
+  return blocks.map(block=>{
+    block = block.trim();
+    if(block.startsWith('## ')) return `<h2>${esc(block.slice(3))}</h2>`;
+    if(block.startsWith('> ')) return `<blockquote>${esc(block.replace(/^> /gm,''))}</blockquote>`;
+    // lists
+    if(/^(•|- |\d+\.)/m.test(block)){
+      const items = block.split(/\n/).map(l=>l.replace(/^(•|- |\d+\.\s*)/,'').trim()).filter(Boolean);
+      return '<ul>'+items.map(i=>`<li>${esc(i)}</li>`).join('')+'</ul>';
+    }
+    return `<p>${esc(block).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')}</p>`;
+  }).join('');
+}
+
+function goHome(){
+  document.getElementById('articleView').classList.add('hidden');
+  document.getElementById('listView').classList.remove('hidden');
+  document.getElementById('readProgress').style.display='none';
+  history.replaceState(null,'',location.pathname);
+  render();
+}
+
+function filterCat(cat){ state.cat=cat; document.querySelectorAll('#leftNav button').forEach(b=>b.classList.toggle('active', b.dataset.cat===cat)); goHome(); }
+document.getElementById('leftNav').addEventListener('click', e=>{ const b=e.target.closest('button[data-cat]'); if(b) filterCat(b.dataset.cat); });
+document.getElementById('searchInput').addEventListener('input', e=>{ state.q=e.target.value; render(); });
+document.getElementById('sortSelect').onchange = e=>{ state.sort=e.target.value; render(); };
+document.getElementById('viewToggle').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; state.view=b.dataset.view; document.querySelectorAll('#viewToggle button').forEach(x=>x.classList.toggle('on', x===b)); render(); });
+
+// Theme
+function applyTheme(t){ document.documentElement.setAttribute('data-theme', t); localStorage.setItem('gk_theme', t); }
+(function(){ const saved=localStorage.getItem('gk_theme'); const prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches; applyTheme(saved || (prefersDark?'dark':'light'));})();
+document.getElementById('themeToggle').onclick = ()=>{ const cur=document.documentElement.getAttribute('data-theme'); applyTheme(cur==='dark'?'light':'dark'); };
+
+// Auth
+document.getElementById('publishBtn').onclick = ()=> isEditor() ? openEditor() : openModal('loginModal');
+document.getElementById('footerLoginLink').onclick = e=>{ e.preventDefault(); openModal('loginModal') };
+function openModal(id){ document.getElementById(id).classList.add('open'); if(id==='loginModal') setTimeout(()=>document.getElementById('loginPassword').focus(),30); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function tryLogin(){
+  const pw=document.getElementById('loginPassword').value;
+  if(pw === PASSWORD){ localStorage.setItem(STORAGE_AUTH,'1'); closeModal('loginModal'); document.getElementById('loginPassword').value=''; document.getElementById('loginError').style.display='none'; toast('Вы вошли как редактор'); render(); openEditor(); }
+  else { document.getElementById('loginError').style.display='block'; }
+}
+function logoutEditor(){ localStorage.removeItem(STORAGE_AUTH); toast('Вы вышли'); render(); goHome(); }
+document.getElementById('pwToggle')?.addEventListener('click', function(){
+  const inp = document.getElementById('loginPassword');
+  const isPw = inp.type === 'password';
+  inp.type = isPw ? 'text' : 'password';
+  this.textContent = isPw ? 'Скрыть' : 'Показать';
+});
+
+// ---------- Editor v2 ----------
+let editingId=null;
+let draftTimer=null;
+
+function openEditor(id=null){
+  if(!isEditor()){ openModal('loginModal'); return; }
+  editingId=id;
+  document.getElementById('editorTitle').textContent = id ? 'Редактировать статью' : 'Новая статья';
+  const a = id ? articles.find(x=>x.id===id) : null;
+  if(a){
+    setEditorValues(a);
+  } else {
+    const draft = loadDraft();
+    if(draft && (draft.title || draft.body) && confirm('Найден несохранённый черновик от ' + new Date(draft.ts).toLocaleString('ru-RU') + '. Восстановить?')){
+      setEditorValues(draft);
+    } else {
+      setEditorValues({title:'',cat:'Новости',author:'',excerpt:'',image:'',source:'',body:'',tags:[], image_credit:''});
+    }
+  }
+  updatePreview();
+  openModal('editorModal');
+  setTimeout(()=>document.getElementById('f_title').focus(), 40);
+}
+
+function setEditorValues(a){
+  document.getElementById('f_id').value = a.id || '';
+  document.getElementById('f_title').value = a.title || '';
+  setCat(a.cat || 'Новости');
+  document.getElementById('f_author').value = a.author || '';
+  document.getElementById('f_excerpt').value = a.excerpt || '';
+  document.getElementById('f_image').value = a.image || '';
+  document.getElementById('f_source').value = a.source || '';
+  document.getElementById('f_tags').value = (a.tags||[]).join(', ');
+  document.getElementById('f_img_credit').value = a.image_credit || '';
+  document.getElementById('f_body').value = a.body || '';
+}
+
+function setCat(cat){
+  document.getElementById('f_cat').value = cat;
+  document.querySelectorAll('#catChips .cat-chip').forEach(b=>{
+    b.classList.toggle('on', b.dataset.cat === cat);
+  });
+}
+document.getElementById('catChips')?.addEventListener('click', e=>{
+  const b = e.target.closest('.cat-chip'); if(!b) return;
+  setCat(b.dataset.cat);
+  updatePreview();
+});
+
+// toolbar
+const ta = document.getElementById('f_body');
+document.getElementById('edToolbar')?.addEventListener('click', e=>{
+  const btn = e.target.closest('button[data-act]'); if(!btn) return;
+  const act = btn.dataset.act;
+  const s = ta.selectionStart, en = ta.selectionEnd;
+  const sel = ta.value.slice(s,en);
+  let before='', after='', placeholder='';
+  if(act==='bold'){ before='**'; after='**'; placeholder='жирный текст'; }
+  if(act==='italic'){ before='*'; after='*'; placeholder='курсив'; }
+  if(act==='h2'){ before='\n\n## '; placeholder='Подзаголовок'; }
+  if(act==='ul'){ before='\n• '; placeholder='пункт списка'; }
+  if(act==='quote'){ before='\n> '; placeholder='цитата'; }
+  if(act==='link'){ before='['; after='](https://)'; placeholder='текст ссылки'; }
+  const insert = sel || placeholder;
+  ta.setRangeText(before + insert + after, s, en, 'end');
+  ta.focus();
+  updatePreview();
+  saveDraftQuiet();
+});
+
+['f_title','f_cat','f_excerpt','f_body','f_image','f_author','f_source','f_tags','f_img_credit'].forEach(id=>{
+  document.getElementById(id)?.addEventListener('input', ()=>{ updatePreview(); scheduleDraft(); });
+});
+
+function updatePreview(){
+  const title = document.getElementById('f_title').value || 'Заголовок';
+  const cat = document.getElementById('f_cat').value;
+  const excerpt = document.getElementById('f_excerpt').value || 'Описание появится здесь…';
+  const body = document.getElementById('f_body').value;
+  const words = body.trim()? body.trim().split(/\s+/).filter(Boolean).length : 0;
+  document.getElementById('pv_title').textContent = title;
+  document.getElementById('pv_cat').textContent = cat;
+  document.getElementById('pv_excerpt').textContent = excerpt;
+  document.getElementById('pv_meta').textContent = '~' + readTime(body) + ' мин';
+
+  const tLen = document.getElementById('f_title').value.length;
+  const tEl = document.getElementById('titleCount');
+  if(tEl) { tEl.textContent = tLen + '/140'; tEl.className = 'hint ' + (tLen>95 ? 'count-bad' : tLen>70 ? 'count-warn' : 'count-ok'); }
+
+  const eLen = excerpt.length;
+  const eEl = document.getElementById('excerptCount');
+  if(eEl){ eEl.textContent = eLen + '/180'; eEl.className = 'hint ' + (eLen>160 ? 'count-bad' : eLen>130 ? 'count-warn' : 'count-ok'); }
+
+  const bodyStats = document.getElementById('bodyStats');
+  if(bodyStats) bodyStats.firstChild && (bodyStats.firstChild.textContent = words + ' слов • ' + body.length + ' знаков • ~' + readTime(body) + ' мин');
+
+  const bodyTop = document.getElementById('bodyStatsTop');
+  if(bodyTop) bodyTop.textContent = words + ' слов';
+
+  const imgUrl = document.getElementById('f_image').value.trim();
+  const prev = document.getElementById('imgPreview');
+  if(prev){
+    if(imgUrl){
+      prev.style.backgroundImage = `url('${imgUrl.replace(/'/g,'')}')`;
+      prev.textContent = '';
+    } else {
+      prev.style.backgroundImage = '';
+      prev.textContent = 'Нет обложки';
+    }
+  }
+}
+
+// drafts
+function getEditorData(){
+  return {
+    id: document.getElementById('f_id').value || '',
+    title: document.getElementById('f_title').value,
+    cat: document.getElementById('f_cat').value,
+    author: document.getElementById('f_author').value,
+    excerpt: document.getElementById('f_excerpt').value,
+    image: document.getElementById('f_image').value,
+    image_credit: document.getElementById('f_img_credit').value,
+    source: document.getElementById('f_source').value,
+    tags: document.getElementById('f_tags').value.split(',').map(s=>s.trim()).filter(Boolean),
+    body: document.getElementById('f_body').value,
+    ts: Date.now()
+  };
+}
+function saveDraft(){
+  localStorage.setItem(STORAGE_DRAFT, JSON.stringify(getEditorData()));
+  toast('Черновик сохранён');
+  document.getElementById('draftBadge').textContent = 'Черновик сохранён • ' + new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+  setTimeout(()=>{ document.getElementById('draftBadge').textContent=''; }, 3000);
+}
+function saveDraftQuiet(){ localStorage.setItem(STORAGE_DRAFT, JSON.stringify(getEditorData())); }
+function loadDraft(){ try { return JSON.parse(localStorage.getItem(STORAGE_DRAFT)||'null') } catch { return null } }
+function clearEditor(clearDraft=false){
+  ['f_id','f_title','f_author','f_excerpt','f_image','f_source','f_body','f_tags','f_img_credit'].forEach(id=>document.getElementById(id).value='');
+  setCat('Новости');
+  if(clearDraft) localStorage.removeItem(STORAGE_DRAFT);
+  updatePreview();
+}
+function scheduleDraft(){
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(saveDraftQuiet, 2000);
+  document.getElementById('draftBadge').textContent = 'Автосохранение…';
+}
+
+// publish
+function saveArticle(){
+  const id = document.getElementById('f_id').value || 'k'+Date.now();
+  const obj = {
+    id,
+    title: document.getElementById('f_title').value.trim() || 'Без названия',
+    cat: document.getElementById('f_cat').value,
+    author: document.getElementById('f_author').value.trim() || 'Ред.',
+    excerpt: document.getElementById('f_excerpt').value.trim(),
+    image: document.getElementById('f_image').value.trim(),
+    image_credit: document.getElementById('f_img_credit').value.trim(),
+    source: document.getElementById('f_source').value.trim(),
+    tags: document.getElementById('f_tags').value.split(',').map(s=>s.trim()).filter(Boolean),
+    body: document.getElementById('f_body').value.trim(),
+    date: new Date().toISOString().slice(0,10)
+  };
+  if(!obj.excerpt) obj.excerpt = obj.body.slice(0,140)+'…';
+  const idx = articles.findIndex(x=>x.id===id);
+  if(idx>=0) articles[idx] = {...articles[idx], ...obj};
+  else articles.unshift(obj);
+  saveArticles();
+  localStorage.removeItem(STORAGE_DRAFT);
+  closeModal('editorModal');
+  toast(idx>=0?'Сохранено':'Опубликовано');
+  render();
+  openArticle(id);
+}
+function deleteArticle(id){
+  if(!confirm('Удалить статью?')) return;
+  articles = articles.filter(x=>x.id!==id);
+  saveArticles();
+  toast('Удалено');
+  goHome();
+}
+
+// share / newsletter
+function copyLink(id){
+  const url = location.href.split('#')[0] + '#' + id;
+  navigator.clipboard.writeText(url).then(()=>toast('Ссылка скопирована'),()=>toast(url));
+}
+function newsletterSub(){
+  const email = document.getElementById('nlEmail')?.value.trim();
+  if(!email || !email.includes('@')) { toast('Введите e-mail'); return; }
+  localStorage.setItem('gk_newsletter', email);
+  toast('Спасибо! Вы подписаны.');
+  document.getElementById('nlEmail').value = '';
+}
+
+// utils
+function formatDate(s){ try{ return new Date(s+'T12:00:00').toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'}) }catch{return s} }
+function esc(str){ return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])) }
+function readTime(text){ const w = text.trim().split(/\s+/).filter(Boolean).length; return Math.max(1, Math.round(w/180)); }
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.getElementById('toasts').appendChild(t); setTimeout(()=>{t.remove()}, 2300); }
+function updateProgress(){ const el=document.getElementById('readProgress'); const h=document.documentElement; const sc=h.scrollTop; const max=h.scrollHeight-h.clientHeight; el.style.width=(max>0?sc/max*100:0)+'%'; }
+window.addEventListener('scroll', ()=>{ if(!document.getElementById('articleView').classList.contains('hidden')) updateProgress() }, {passive:true});
+document.querySelectorAll('.modal-bg').forEach(bg=> bg.addEventListener('click', e=>{ if(e.target===bg) bg.classList.remove('open') }));
+window.addEventListener('keydown', e=>{
+  if(e.key==='/' && !e.ctrlKey && !e.metaKey && document.activeElement.tagName!=='INPUT' && document.activeElement.tagName!=='TEXTAREA'){ e.preventDefault(); document.getElementById('searchInput').focus(); }
+  if(e.key==='Escape'){ document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open')) }
+});
+(function(){ const d=new Date(); document.getElementById('todayStr').textContent = 'Курган, ' + d.toLocaleDateString('ru-RU',{weekday:'long', day:'numeric', month:'long'}) })();
+
+// FX
+const FX_CACHE_KEY = 'gk_fx_cache_v1';
+async function loadFx() {
+  const statusEl = document.getElementById('fxStatus');
+  const setStatus = t => { if(statusEl) statusEl.textContent = t };
+  try {
+    setStatus('Загрузка…');
+    const res = await fetch('https://www.cbr-xml-daily.ru/daily_json.js', {cache: 'no-store'});
+    if(!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    const date = new Date(data.Date).toLocaleDateString('ru-RU');
+    document.getElementById('fxDate').textContent = date;
+    const map = {
+      USD: data.Valute.USD,
+      EUR: data.Valute.EUR,
+      CNY: data.Valute.CNY,
+      KZT: { ...data.Valute.KZT, Value: data.Valute.KZT.Value / data.Valute.KZT.Nominal * 100, Previous: data.Valute.KZT.Previous / data.Valute.KZT.Nominal * 100 }
+    };
+    for (const code of ['USD','EUR','CNY','KZT']) {
+      const v = map[code]; if(!v) continue;
+      const valEl = document.querySelector(`.fx-val[data-cur="${code}"]`);
+      const diffEl = document.querySelector(`.fx-diff[data-diff="${code}"]`);
+      if(valEl) valEl.textContent = v.Value.toFixed(2) + ' ₽';
+      if(diffEl) {
+        const delta = v.Value - v.Previous;
+        diffEl.textContent = (delta >= 0 ? '+' : '') + delta.toFixed(2);
+        diffEl.className = 'fx-diff ' + (delta >= 0.005 ? 'fx-up' : delta <= -0.005 ? 'fx-down' : '');
+      }
+      if(code==='USD'){ const el=document.getElementById('miniUsd'); if(el) el.textContent = v.Value.toFixed(1); const h=document.getElementById('hdrUsd'); if(h) h.textContent = v.Value.toFixed(2); }
+      if(code==='EUR'){ const el=document.getElementById('miniEur'); if(el) el.textContent = v.Value.toFixed(1); const h=document.getElementById('hdrEur'); if(h) h.textContent = v.Value.toFixed(2); }
+    }
+    setStatus('ЦБ РФ • обновлено сегодня');
+    localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ts: Date.now(), data}));
+    return true;
+  } catch(e) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(FX_CACHE_KEY)||'null');
+      if(cached?.data) {
+        setStatus('Офлайн • кэш');
+        const data = cached.data;
+        document.getElementById('fxDate').textContent = new Date(data.Date).toLocaleDateString('ru-RU') + ' (кэш)';
+        ['USD','EUR','CNY'].forEach(code=>{
+          const v=data.Valute[code]; const el=document.querySelector(`.fx-val[data-cur="${code}"]`);
+          if(v && el) el.textContent = v.Value.toFixed(2)+' ₽';
+        });
+        const k = data.Valute.KZT;
+        const kEl = document.querySelector(`.fx-val[data-cur="KZT"]`);
+        if(k && kEl) kEl.textContent = (k.Value/k.Nominal*100).toFixed(2)+' ₽';
+        return false;
+      }
+    } catch{}
+    setStatus('Нет связи');
+    const fallback = {USD:79.32, EUR:88.06, CNY:11.05, KZT:15.12};
+    for(const [k,v] of Object.entries(fallback)){
+      const el = document.querySelector(`.fx-val[data-cur="${k}"]`);
+      if(el) el.textContent = v.toFixed(2) + ' ₽';
+    }
+    document.getElementById('fxDate').textContent = '—';
+    return false;
+  }
+}
+document.getElementById('fxRefresh')?.addEventListener('click', ()=>{ loadFx(); toast('Курсы обновлены'); });
+loadFx();
+
+render();
+
+// deep-link to article
+if(location.hash.length > 2){
+  const id = location.hash.slice(1);
+  setTimeout(()=>{ if(articles.find(a=>a.id===id)) openArticle(id); }, 50);
+}
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0e4794bbfa49d97',t:'MTc4MTg5MjQ1MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
